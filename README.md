@@ -1,2 +1,16 @@
-# todo-fullstack
-todo-fullstack
+# Todo Fullstack
+
+프런트엔드와 백엔드가 분리된 할 일 관리 프로젝트.
+
+## 구성
+
+- `frontend/`
+- `backend/`
+
+프런트엔드와 백엔드의 의존성 및 실행 설정을 각각 확인한 후 실행하세요.
+
+> 소스 구성 확인 기준이며, 전체 기능·보안·배포 상태는 별도로 검증해야 합니다.
+
+---
+[좋은기분 프로젝트 라이브러리](https://github.com/philgoose)
+
