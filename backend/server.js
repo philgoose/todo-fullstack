@@ -6,8 +6,8 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 4000;
 
-app.use(cors());
-app.use(express.json());
+// Local learning server; same-origin Vite proxy uses /api.\napp.use(cors({origin:["http://localhost:5173","http://127.0.0.1:5173"]}));
+app.use(express.json({limit:"128kb"}));
 
 const DATA_FILE = path.join(__dirname, "todos-data.json");
 
@@ -99,8 +99,7 @@ app.patch("/api/todos/:id", (req, res) => {
 
   if (text !== undefined) {
     if (!text) {
-      todos.splice(idx, 1);
-      return res.status(200).json({ deleted: true });
+      return res.status(400).json({message:"text is required"});
     }
     todos[idx] = { ...todos[idx], text };
   }
@@ -125,6 +124,13 @@ app.patch("/api/todos/:id/toggle", (req, res) => {
   res.json(todos[idx]);
 });
 
+// 완료 항목 일괄 삭제
+app.delete("/api/todos/completed", (req, res) => {
+  todos = todos.filter((t) => !t.completed);
+  saveTodos();
+  res.json(todos);
+});
+
 // 개별 삭제
 app.delete("/api/todos/:id", (req, res) => {
   const { id } = req.params;
@@ -137,14 +143,7 @@ app.delete("/api/todos/:id", (req, res) => {
   res.status(204).send();
 });
 
-// 완료 항목 일괄 삭제
-app.delete("/api/todos/completed", (req, res) => {
-  todos = todos.filter((t) => !t.completed);
-  saveTodos();
-  res.json(todos);
-});
-
-app.listen(PORT, () => {
+app.listen(PORT, "127.0.0.1", () => {
   console.log(`TODO backend listening on http://localhost:${PORT}`);
 });
 

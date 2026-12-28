@@ -21,3 +21,34 @@
 ---
 [좋은기분 프로젝트 라이브러리](https://github.com/philgoose)
 
+## 2026-12-28 · 사용자 중심 개선
+
+정적 공개판과 React/Express 학습 소스를 분리해 관리합니다.
+
+**[사용 안내 및 직접 검수 도구 열기](guide.html)** — 단계별 시나리오, 검수 체크리스트, 검수 TXT 내려받기.
+
+### 실제 사용 흐름
+1. 가상 할 일 추가
+2. 완료 필터
+3. 수정/삭제
+4. JSON 백업 및 복구 검토
+
+### 검수할 항목
+- [ ] 빈 제목
+- [ ] 중복
+- [ ] 새로고침
+- [ ] API 오류
+- [ ] 서버 접근 범위
+
+### 사용 범위
+정적 공개판은 로컬 저장. 백엔드는 인증 미구현, 퍼블릭 서버 운영 금지.
+
+### UI/UX 참고 자료
+- [Primer CSS](https://github.com/primer/css) — 디자인 토큰과 명확한 컨트롤 계층 참고 (MIT).
+- [Tabler](https://github.com/tabler/tabler) — 반응형 대시보드·카드·상태 표시 패턴 참고.
+- [W3C WCAG 2.2: Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible), [Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) — 키보드 초점과 조작 대상 크기 참고.
+
+위 자료의 설계 원칙만 참고하여 자체 코드를 작성했으며 원본 UI·이미지·라이브러리 코드의 복제나 새로운 외부 의존성 추가는 하지 않았습니다.
+
+
+백엔드 보완: 빈 텍스트 수정은 삭제 대신 400 오류로 응답하며, 완료 항목 일괄 삭제 경로를 개별 삭제보다 먼저 등록합니다. 서버는 127.0.0.1에 바인딩하고 JSON 크기를 제한합니다. 공개 배포·인증은 별도 설계가 필요합니다.
